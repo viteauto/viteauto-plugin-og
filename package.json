@@ -1,6 +1,6 @@
 {
   "name": "plugin-og",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "ViteAuto 生态 · Vite 构建期自动为静态站点生成 Open Graph 分享卡片图片（satori + resvg，纯 Node，无无头浏览器）",
   "type": "module",
   "license": "MIT",
@@ -61,5 +61,8 @@
     "tsup": "^9.0.0",
     "typescript": "^5.6.0",
     "vite": "^8.4.1"
+  },
+  "dependencies": {
+    "plugin-og": "^0.2.0"
   }
 }
