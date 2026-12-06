@@ -1,7 +1,7 @@
 {
-  "name": "viteauto-plugin-og",
+  "name": "plugin-og",
   "version": "0.2.0",
-  "description": "Vite 构建期自动为静态站点生成 Open Graph 分享卡片图片（satori + resvg，纯 Node 无头浏览器）",
+  "description": "ViteAuto 生态 · Vite 构建期自动为静态站点生成 Open Graph 分享卡片图片（satori + resvg，纯 Node，无无头浏览器）",
   "type": "module",
   "license": "MIT",
   "author": "科技酱 (TechSauce)",
@@ -17,11 +17,16 @@
   "keywords": [
     "vite",
     "vite-plugin",
+    "viteauto",
     "og-image",
     "open-graph",
     "satori",
     "social-card"
   ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",

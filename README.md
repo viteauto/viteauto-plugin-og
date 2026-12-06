@@ -1,10 +1,13 @@
-# viteauto-plugin-og
+# plugin-og
 
 [![CI](https://github.com/viteauto/viteauto-plugin-og/actions/workflows/ci.yml/badge.svg)](https://github.com/viteauto/viteauto-plugin-og/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/viteauto-plugin-og.svg)](https://www.npmjs.com/package/viteauto-plugin-og)
-[![license](https://img.shields.io/npm/l/viteauto-plugin-og.svg)](https://github.com/viteauto/viteauto-plugin-og/blob/main/LICENSE)
+[![npm](https://img.shields.io/npm/v/plugin-og.svg)](https://www.npmjs.com/package/plugin-og)
+[![license](https://img.shields.io/npm/l/plugin-og.svg)](https://github.com/viteauto/viteauto-plugin-og/blob/main/LICENSE)
 
 在 **Vite 构建期** 自动为静态站点的每个 HTML 页面生成 Open Graph 分享卡片 PNG。
+
+> 本项目由 **ViteAuto** 组织维护，是 ViteAuto 生态中的构建期工具之一。
+> 包名：`plugin-og`（当前），`@viteauto/plugin-og` / `viteauto-plugin-og` 为后续发布的同源名称。
 
 - 纯 Node 运行：使用 `satori` 把 HTML/CSS 渲染为 SVG，再用 `@resvg/resvg-js` 转 PNG，**不使用 Puppeteer / Playwright / 任何无头浏览器**
 - 产物是静态 PNG，图片生成、元数据提取、HTML 回写全部在 `closeBundle` 钩子内完成
@@ -14,7 +17,7 @@
 ## 目录结构
 
 ```
-viteauto-plugin-og/
+plugin-og/
 ├── package.json          # 包声明（peerDependencies: vite / satori / @resvg/resvg-js）
 ├── tsconfig.json         # TypeScript 配置（自定义 JSX 工厂 h）
 ├── tsup.config.ts        # tsup 打包配置（ESM + d.ts）
@@ -36,14 +39,14 @@ viteauto-plugin-og/
 `satori`、`@resvg/resvg-js`、`vite` 是 peerDependencies，需要安装在你的站点项目里（构建期依赖，不会打进浏览器产物）：
 
 ```bash
-npm i -D viteauto-plugin-og satori @resvg/resvg-js vite
+npm i -D plugin-og satori @resvg/resvg-js vite
 ```
 
 在 `vite.config.ts` 中启用：
 
 ```ts
 import { defineConfig } from 'vite'
-import viteAutoOg from 'viteauto-plugin-og'
+import viteAutoOg from 'plugin-og'
 
 export default defineConfig({
   plugins: [
@@ -67,7 +70,7 @@ export default defineConfig({
 
 ## 内容缓存（watch 提速）
 
-插件基于「页面元数据 + 全部渲染要素（尺寸 / 颜色 / 字体 / logo / 模板函数）」的内容哈希做增量缓存：内容未变化的页面在重建时直接复用上一次的 PNG（实测 3 页全命中仅 ~0.09s）。缓存清单存放在 `node_modules/.cache/viteauto-plugin-og/`，不会污染构建产物；改标题、换配色、换字体、改模板都会精准失效对应页面。`cache: false` 可关闭。
+插件基于「页面元数据 + 全部渲染要素（尺寸 / 颜色 / 字体 / logo / 模板函数）」的内容哈希做增量缓存：内容未变化的页面在重建时直接复用上一次的 PNG（实测 3 页全命中仅 ~0.09s）。缓存清单存放在 `node_modules/.cache/plugin-og/`，不会污染构建产物；改标题、换配色、换字体、改模板都会精准失效对应页面。`cache: false` 可关闭。
 
 ## 配置项
 
@@ -102,7 +105,7 @@ export default defineConfig({
 ```ts
 import path from 'node:path'
 import { defineConfig } from 'vite'
-import viteAutoOg from 'viteauto-plugin-og'
+import viteAutoOg from 'plugin-og'
 
 export default defineConfig({
   plugins: [
@@ -218,7 +221,7 @@ satori 的 CSS 子集要求：含多个子元素的容器必须设置 `display: 
 构建结束后输出中文统计：
 
 ```
-[viteauto-plugin-og] Open Graph 分享卡片生成报告
+[plugin-og] Open Graph 分享卡片生成报告
   共扫描页面：12
   成功生成：10 张
   跳过（已有自定义 og:image / 被过滤 / 解析失败）：2 个

@@ -19,7 +19,7 @@ import {
 } from './font'
 import { renderPage } from './render'
 
-const PLUGIN_NAME = 'viteauto-plugin-og'
+const PLUGIN_NAME = 'plugin-og'
 const MIME_BY_EXT: Record<string, string> = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
