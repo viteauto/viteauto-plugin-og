@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.smoke/
+*.tgz
+*.log
+.DS_Store
+.vscode/
+.idea/

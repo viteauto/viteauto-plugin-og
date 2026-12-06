@@ -1,0 +1,60 @@
+{
+  "name": "viteauto-plugin-og",
+  "version": "0.2.0",
+  "description": "Vite 构建期自动为静态站点生成 Open Graph 分享卡片图片（satori + resvg，纯 Node 无头浏览器）",
+  "type": "module",
+  "license": "MIT",
+  "author": "科技酱 (TechSauce)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/viteauto/viteauto-plugin-og.git"
+  },
+  "homepage": "https://github.com/viteauto/viteauto-plugin-og#readme",
+  "bugs": {
+    "url": "https://github.com/viteauto/viteauto-plugin-og/issues"
+  },
+  "sideEffects": false,
+  "keywords": [
+    "vite",
+    "vite-plugin",
+    "og-image",
+    "open-graph",
+    "satori",
+    "social-card"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "@resvg/resvg-js": "^2.0.0",
+    "satori": ">=0.10.0",
+    "vite": "^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/node": "^24.0.0",
+    "satori": "^0.64.3",
+    "tsup": "^9.0.0",
+    "typescript": "^5.6.0",
+    "vite": "^8.4.1"
+  }
+}
