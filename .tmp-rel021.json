@@ -1,6 +1,0 @@
-{
-  "tag_name": "v0.2.1",
-  "target_commitish": "main",
-  "name": "plugin-og v0.2.1（npm 首发）",
-  "body": "## npm 首发版本\n\n`plugin-og@0.2.1` 已发布到 npm registry：https://www.npmjs.com/package/plugin-og\n\n```bash\nnpm i -D plugin-og satori @resvg/resvg-js vite\n```\n\n> ViteAuto 生态出品。`@viteauto/plugin-og` 与 `viteauto-plugin-og` 为后续同源名称。\n\n### 能力概览\n\n- Vite `closeBundle` 扫描构建产物中所有 HTML，提取 title / description / og:* 元数据\n- satori 渲染 SVG + @resvg/resvg-js 转 PNG，纯 Node，无 Puppeteer / Playwright / 无头浏览器\n- 内置模板：accent 装饰条、三行截断标题、两行副标题、角落站点名与 logo\n- 自动探测系统中文字体，缺字体时醒目中文警告且不中断构建\n- 注入 `og:image` / `og:image:width` / `og:image:height` / `twitter:image` / `twitter:card`\n- 已有本地 `og:image` 的页面跳过，不覆盖用户自定义图\n- 内容寻址缓存：未变化页面复用 PNG（3 页重建 9.4s → 0.01s）\n- 支持 Vite `base` 子路径部署；`outDir` / `saveSvg` / `quiet` / `autoDetectFont` 可选\n- 页面图片同名冲突自动短哈希消歧；重复运行幂等\n\n### 说明\n\n内容与 v0.2.0 完全一致。v0.2.0 因 npm 新包分阶段发布审核延迟上线，0.2.1 为审核通过后的首发版本。\n"
-}
