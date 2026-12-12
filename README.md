@@ -165,7 +165,21 @@ satori 默认字体不包含中文，直接渲染中文会出现乱码（方块�
 
    随后自动回退探测西文字体（Arial / Segoe UI / Helvetica / DejaVu Sans）——纯英文站点可正常出图；若连西文字体也没有，则跳过本次生成并在报告中说明。构建始终不会中断。
 
+## 测试
+
+```bash
+npm test          # 生成 PNG、注入标准 meta、跳过已有 og:image、缓存与 dryRun 断言
+npm run test:pack # npm pack 真实 tarball → 全新目录 vite build → 断言非空 PNG
+```
+
+测试显式使用随仓库提交的开源字体 `tests/fonts/DejaVuSans.ttf`（许可证见同目录 `LICENSE-DejaVu.txt`），CI 全新检出环境无需系统字体即可完成端到端渲染断言。
+
 ## 更新记录
+
+### 0.2.2
+
+- CI 补齐 `npm test` 与 `npm pack` 冒烟（Node 20.x / 22.x 矩阵），并断言构建产物为非空 PNG
+- 测试字体随仓库提交，CI 显式校验可读
 
 ### 0.2.1
 

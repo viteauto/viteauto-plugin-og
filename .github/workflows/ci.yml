@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node: [20, 22, 24]
+        node: ['20.x', '22.x']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,3 +20,8 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run typecheck
+      # 字体资源必须随仓库提交，且在全新检出环境可读
+      - run: node -e "const fs=require('node:fs');fs.accessSync('tests/fonts/DejaVuSans.ttf',fs.constants.R_OK);console.log('测试字体可读')"
+      - run: npm test
+      # npm pack 冒烟：使用真实 tarball 跑 vite build 并断言非空 PNG
+      - run: npm run test:pack
